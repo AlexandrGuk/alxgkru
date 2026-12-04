@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="58" height="18" viewBox="0 0 58 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 104">
+<circle id="Ellipse 2" cx="5" cy="9" r="5" fill="#0CC298"/>
+<circle id="Ellipse 3" cx="17" cy="9" r="5" fill="#0CC298"/>
+<circle id="Ellipse 4" cx="29" cy="9" r="5" fill="#0CC298"/>
+<circle id="Ellipse 5" cx="41" cy="9" r="5" fill="#0CC298"/>
+<g id="Group 68">
+<circle id="Ellipse 6" cx="53" cy="9" r="4.5" stroke="#0CC298"/>
+<path id="Ellipse 7" d="M53 4C52.3434 4 51.6932 4.12933 51.0866 4.3806C50.48 4.63188 49.9288 5.00017 49.4645 5.46447C49.0002 5.92876 48.6319 6.47995 48.3806 7.08658C48.1293 7.69321 48 8.34339 48 9C48 9.65661 48.1293 10.3068 48.3806 10.9134C48.6319 11.52 49.0002 12.0712 49.4645 12.5355C49.9288 12.9998 50.48 13.3681 51.0866 13.6194C51.6932 13.8707 52.3434 14 53 14L53 9V4Z" fill="#0CC298"/>
+</g>
+</g>
+</svg>

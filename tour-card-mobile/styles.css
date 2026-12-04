@@ -1,0 +1,1047 @@
+/* ===== Карточка тура — mobile (420) из Figma ===== */
+:root {
+  --green: #0cc298;
+  --green-link: #019a79;
+  --ink: #242a33;
+  --ink-2: #3d4b5c;
+  --muted: #647b93;
+  --muted-2: #6b7785;
+  --line: #eceff2;
+  --bg: #fafbff;
+  --comment-bg: #f7fafc;
+  --hl-h: 64px; /* высота block-headline — tabs прилипают под ней */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, p { margin: 0; }
+img { display: block; }
+
+.page {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  /* обрезает второе фото галереи по правому краю экрана, не ломая sticky */
+  overflow-x: clip;
+}
+
+/* ===== Навигация по подборке (уезжает при скролле) ===== */
+.nav {
+  height: 52px;
+  background: #fff;
+  padding: 8px 12px 0 16px;
+}
+
+.nav-inner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 36px;
+}
+
+.nav-back {
+  flex: none;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--green-link);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-input {
+  flex: 1;
+  min-width: 180px;
+  height: 36px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 0 8px;
+}
+
+.ni-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ni-num {
+  flex: none;
+  width: 30px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.ni-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni-chevron { flex: none; width: 16px; height: 16px; }
+
+/* ===== Отель — фотографии и описание ===== */
+.section-hotel {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px; /* заменяет gap между headline и контентом */
+  padding-bottom: 40px;
+}
+
+/* --- block-headline: липкий при скролле, остаётся на экране когда tabs прилипают --- */
+.headline--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  padding: 12px 16px 4px; /* верхние 8px — продолжение белого фона после nav */
+}
+
+.hl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+
+.hl-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hl-num {
+  flex: none;
+  width: 30px;
+  height: 24px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.hl-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  padding-right: 16px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.rating img { width: 12px; height: 12px; }
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.loc-icon { width: 16px; height: 16px; }
+
+.loc-text {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-2);
+}
+
+/* --- tour_about: комментарий + галерея --- */
+.tour-about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* --- block-comment --- */
+.block-comment {
+  width: calc(100% - 16px); /* поля 8px не съедаются на узких экранах (404 при 420) */
+  max-width: 100%;
+  background: var(--comment-bg);
+  border-radius: 8px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.comment-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.author {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding-right: 2px;
+}
+
+.avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--green);
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.author-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.author-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.author-text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+  height: 36px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.touch-area {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-area img { width: 16px; height: 16px; }
+
+.ask-question {
+  height: 38px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* --- block-gallery --- */
+.block-gallery {
+  position: relative;
+  width: calc(100% - 16px); /* поля 8px не съедаются на узких экранах (404 при 420) */
+  max-width: 100%;
+  height: 180px;
+  border-radius: 12px;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo--main { left: 0; width: 288px; }
+.photo--side { left: 296px; width: 288px; } /* left 296, видно 108 + уходит за край */
+
+.ta-chip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: rgba(242, 245, 255, 0.4);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ta-chip img { width: 18px; height: 16px; }
+
+.ta-chip span {
+  width: 24px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.photo-gradient {
+  position: absolute;
+  left: 0;
+  top: 116px;
+  width: 288px; /* повторяет ширину основного фото */
+  height: 64px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+  border-radius: 0 0 12px 12px;
+  pointer-events: none;
+}
+
+.photo-chip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(242, 245, 255, 0.4);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #fff;
+}
+
+/* --- list --- */
+.list {
+  padding: 0 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.row-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.row--operator { padding: 2px 0; }
+
+.operator-logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--green);
+}
+
+.operator-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.row--flight { gap: 8px; }
+
+.row--flight-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 0 8px;
+  border-bottom: 0;
+}
+
+.row--flight-detail + .row--flight-detail {
+  padding: 8px 0;
+}
+
+.row-flight-title {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  width: 100%;
+}
+
+.flight-arrow {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.flight-arrow--back {
+  transform: scaleX(-1);
+}
+
+.row-flight-desc {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* ===== Отель — описание ===== */
+.section-info {
+  display: flex;
+  flex-direction: column;
+  min-height: 565px;
+}
+
+/* --- tabs: липкие к верхней границе экрана --- */
+.tabs {
+  position: sticky;
+  top: var(--hl-h); /* прилипают под липким block-headline */
+  z-index: 10;
+  height: 47px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tab {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab--active {
+  color: var(--green);
+  font-weight: 700;
+  border-bottom-color: var(--green);
+}
+
+/* --- about (slot-information) --- */
+.about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 16px 0;
+}
+
+.trip-rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+}
+
+.trip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trip-score {
+  font-size: 32px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.trip-mid {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.trip-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trip-grade-name {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.trip-dots { width: 58px; height: 18px; }
+
+.trip-reviews {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.trip-ta { width: 43px; height: 38px; flex: none; }
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+}
+
+.desc-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+  height: 100px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.desc-more {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--green-link);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+}
+
+.accordion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 0;
+}
+
+.acc-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.acc-chevron { width: 16px; height: 16px; flex: none; transition: transform 0.2s; }
+
+/* --- аккордеоны (контент свернутого блока) --- */
+summary.accordion { cursor: pointer; list-style: none; }
+summary.accordion::-webkit-details-marker { display: none; }
+details[open] .acc-chevron { transform: rotate(180deg); }
+
+.section-title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 24px 0 24px;
+  margin: 0;
+}
+
+.badges {
+  margin-top: 12px; /* gap между шапкой и контентом в accordeon */
+  padding-bottom: 12px;
+}
+
+.props {
+  margin-top: 12px; /* gap между шапкой и контентом в accordeon */
+  padding: 0 8px 12px;
+}
+
+/* плавное появление контента (трансформ не влияет на итоговые размеры) */
+@keyframes acc-show {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+details[open] > .badges,
+details[open] > .props,
+details[open] > .rooms,
+details[open] > .services,
+details[open] > .maps {
+  animation: acc-show 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[open] > .badges,
+  details[open] > .props,
+  details[open] > .rooms,
+  details[open] > .services,
+  details[open] > .maps { animation: none; }
+}
+
+/* tour_info — сетка бейджей в 2 колонки */
+.badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 12px;
+}
+
+.badge img {
+  width: 16px;
+  height: 16px;
+  padding: 4.4645px; /* точка 7px по центру иконки 16px */
+  flex: none;
+}
+
+.badge span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+/* prop — пары «значение» */
+.props {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.props > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.props p:first-child {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.props p:last-child {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+/* ===== Вкладка «Номера» ===== */
+/* клик по вкладке скроллит к её секции под липкие headline + tabs */
+.about, .about details {
+  scroll-margin-top: calc(var(--hl-h) + 47px);
+}
+
+.rooms {
+  margin-inline: -8px; /* контент аккордеона на всю ширину страницы (как в макете 420 / px 8) */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #FFF;
+  border-radius: 12px;
+}
+
+.room {
+  padding: 12px 0;
+}
+
+/* шапка карточки: название + (у King Suite) иконка рейтинга */
+.room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.room-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* бейджи (badge — тот же класс, что и в tour_info) */
+.room-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: #fff;
+}
+
+.room-desc {
+  margin-top: 12px;
+  padding: 0 20px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+.rooms .badge { gap: 8px; }
+.rooms .badge img { padding: 0; } /* иконки 16×16 без внутреннего отступа */
+.rooms .badge span { color: var(--ink-2); }
+.rooms .badge sup {
+  font-size: 7.74px;
+  line-height: 0; /* не влияет на высоту строки бейджа (24px) */
+  vertical-align: baseline;
+  position: relative;
+  top: -0.5em;
+}
+
+/* ===== Вкладка «Услуги» (frame 420×1528: px 8, gap между блоками 24) ===== */
+.services {
+  padding: 0 16px;
+  margin-inline: -16px; /* контент аккордеона на всю ширину страницы (420 / px 8) */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.services .list { /* list: py 12; gap 12 между заголовком и колонкой бейджей */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.cost { /* cost — заголовок блока услуг (40px: 8 + 24 + 8) */
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.services .badges { /* tour_info здесь — колонка во всю ширину (не сетка 2×N) */
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.services .badge { gap: 4px; }
+
+/* ===== Вкладка «На карте» (точно по макету node 318:2191) ===== */
+.maps {
+  margin-inline: -16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  padding: 0 8px 128px;
+}
+
+.maps-basemap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+}
+
+.maps-basemap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.maps-cost {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 12px 12px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.maps-cost p {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-2);
+  word-break: break-word;
+  margin: 0;
+}
+
+.maps-copy {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maps-copy img {
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  display: block;
+}
+
+.maps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0;
+}
+
+.maps-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding: 4px 8px;
+  align-items: flex-end;
+}
+
+.maps-badges .badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.maps-badges .badge img {
+  width: 16px;
+  height: 16px;
+  padding: 4.4645px;
+  flex: none;
+}
+
+.maps-badges .badge span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.badge--green span { color: var(--green); }
+
+.cta { /* CTA_Button — вторичный стиль: обводка, 404×38 */
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: none;
+  color: var(--green);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ===== Липкая плашка снизу экрана ===== */
+.sticky-plate {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  z-index: 30;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.05);
+  padding: 4px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plate-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 0 16px;
+  cursor: pointer;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.22s ease, opacity 0.22s ease;
+}
+
+.sticky-plate.expanded .plate-row {
+  max-height: 50px;
+  opacity: 1;
+  padding: 4px 16px;
+}
+
+.plate-label {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--green);
+}
+
+.plate-touch {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--green);
+  transition: transform 0.2s;
+}
+
+.plate-chevron--up { transform: rotate(180deg); }
+
+.plate-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 8px;
+  align-items: stretch;
+}
+
+.plate-cta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  box-shadow: 0 12px 15px rgba(12, 194, 152, 0.25);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.plate-cta-text {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.plate-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.plate-price-old {
+  font-size: 14px;
+  line-height: 18px;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.plate-price-new {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.plate-fav {
+  flex: none;
+  width: 58px;
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  background: #d0fbe9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.plate-fav img { width: 24px; height: 24px; }
+
+

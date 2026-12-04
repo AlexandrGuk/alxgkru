@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Карточка тура — mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Навигация по подборке (уезжает при скролле) -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-back" href="#">К подборке</a>
+      <div class="nav-input">
+        <div class="ni-left">
+          <span class="ni-num">01</span>
+          <span class="ni-title">Elite Luxury Suite &amp; Spa Hotel 5* · 21 сен — 27 сен · 6 ночей · 2 взрослых </span>
+        </div>
+        <img class="ni-chevron" src="assets/chevron.svg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <!-- block-headline: липкий на весь экран — tabs прилипают под ним -->
+  <div class="headline headline--sticky">
+      <div class="hl-row">
+        <h1 class="hl-title">ELITE LUXURY SUITE &amp; SPA HOTEL</h1>
+        <span class="hl-num">#01</span>
+      </div>
+      <div class="hl-details">
+        <div class="rating">
+          <img src="assets/star.svg" alt=""><img src="assets/star.svg" alt=""><img src="assets/star.svg" alt=""><img src="assets/star.svg" alt=""><img src="assets/star.svg" alt="">
+        </div>
+        <div class="location">
+          <img class="loc-icon" src="assets/icon-geo.svg" alt="">
+          <span class="loc-text">Турция, Аланья, Аланя</span>
+        </div>
+      </div>
+  </div>
+
+  <!-- Отель — фотографии и описание -->
+  <section class="section-hotel">
+    <div class="tour-about">
+      <!-- block-comment -->
+      <div class="block-comment">
+        <div class="comment-content">
+          <div class="author">
+            <div class="avatar"><img src="assets/avatar.png" alt=""></div>
+            <div class="author-body">
+              <p class="author-name">Анна-Мария Владимиро-Пересветова</p>
+              <p class="author-text">Тестовый комментарий к туру (pos 0): удоб ное расположение, хороший сервис. Проверьте блок комментария на карточке.</p>
+            </div>
+            <div class="touch-area"><img src="assets/chevron.svg" alt=""></div>
+          </div>
+        </div>
+        <div class="ask-question">Задать вопрос</div>
+      </div>
+
+      <!-- block-gallery -->
+      <div class="block-gallery">
+        <div class="photo photo--main"><img src="assets/hotel-1.png" alt="Фотография отеля"></div>
+        <div class="photo photo--side"><img src="assets/hotel-2.png" alt="Фотография отеля"></div>
+        <div class="ta-chip">
+          <img src="assets/tripadvisor.svg" alt="">
+          <span>4.3</span>
+        </div>
+        <div class="photo-gradient"></div>
+        <div class="photo-chip">119 фото</div>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div class="list">
+      <div class="row">
+        <p class="row-label">Даты</p>
+        <p class="row-value">10 ночей (21 сен — 27 сен)</p>
+      </div>
+      <div class="row">
+        <p class="row-label">Номер</p>
+        <p class="row-value">standard room, 2 взрослых</p>
+      </div>
+      <div class="row">
+        <p class="row-label">Питание</p>
+        <p class="row-value">Без питания</p>
+      </div>
+      <div class="row row--operator">
+        <p class="row-label">Туроператор</p>
+        <div class="operator-logo"><img src="assets/operator-logo.png" alt=""></div>
+      </div>
+      <div class="row row--flight">
+        <p class="row-label">Вылет</p>
+        <p class="row-value row-value--link">из Москвы</p>
+      </div>
+      <div class="row row--flight-detail">
+        <p class="row-flight-title"><img class="flight-arrow" src="assets/icon-arrow-right.svg" alt="">Aeroflot · SVO</p>
+        <p class="row-flight-desc">22 сен 00:00 Москва Шереметьево → 00:00 Анталия, Турция</p>
+      </div>
+      <div class="row row--flight-detail">
+        <p class="row-flight-title"><img class="flight-arrow flight-arrow--back" src="assets/icon-arrow-right.svg" alt="">Aeroflot · AYT</p>
+        <p class="row-flight-desc">28 сен 00:00 Анталия, Турция → 29 сен 00:00 Москва Шереметьево</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отель — описание -->
+  <section class="section-info">
+    <div class="tabs">
+      <div class="tab tab--active">Об отеле</div>
+      <div class="tab">Номера</div>
+      <div class="tab">Услуги</div>
+      <div class="tab">На карте</div>
+    </div>
+
+    <div class="about">
+      <div class="trip-rate">
+        <div class="trip-left">
+          <span class="trip-score">4,3</span>
+          <div class="trip-mid">
+            <div class="trip-grade">
+              <span class="trip-grade-name">Отлично</span>
+              <img class="trip-dots" src="assets/rating-dots.svg" alt="">
+            </div>
+            <span class="trip-reviews">101 отзывов</span>
+          </div>
+        </div>
+        <img class="trip-ta" src="assets/tripadvisor-big.svg" alt="">
+      </div>
+
+      <div class="description">
+        <p class="desc-text">Отель в городе Аланья. Частный пляж, сезонный открытый бассейн, фитнес-центр, аквапарк. Номера оснащены удобствами для обеспечения комфорта. Рядом с отелем можно заняться различными видами активного отдыхаывывыывывыывывывывы.</p>
+        <p class="desc-more">Показать полностью</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <details>
+        <summary class="accordion">
+          <span class="acc-title">Удобства</span>
+          <img class="acc-chevron" src="assets/chevron.svg" alt="">
+        </summary>
+        <div class="badges">
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Мини-клуб</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Няня</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Детская площадка</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Балкон</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Песчаный пляж</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Кондиционер</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Бассейн</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>SPA</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Водные горки</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Ресторан или кафе</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Спортзал</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Шезлонги</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Конференц-зал</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Анимация</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Теннис</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Wi-Fi</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Семейный</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Одиноким мужчинам</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Гарантия мест</span></div>
+          <div class="badge"><img src="assets/dot.svg" alt=""><span>Свой пляж</span></div>
+        </div>
+      </details>
+
+      <div class="divider"></div>
+
+      <details>
+        <summary class="accordion">
+          <span class="acc-title">Дополнительно</span>
+          <img class="acc-chevron" src="assets/chevron.svg" alt="">
+        </summary>
+        <div class="props">
+          <div>
+            <p>Построен / реновация</p>
+            <p>2015 / 2022</p>
+          </div>
+          <div>
+            <p>Описание / номерной фонд</p>
+            <p>Отель состоит из главного здания, дополнительного здания Анекс и комплекса 4-5-этажных зданий.</p>
+          </div>
+          <div>
+            <p>Пляж</p>
+            <p>автобус до пляжа: бесплатно; песчаный; на пляже зонтики, шезлонги: бесплатно; пляже полотенца: бесплатно; собственный</p>
+          </div>
+          <div>
+            <p>Питание</p>
+            <p>кофе/чай, вода во время завтрака бесплатно; все напитки, снэк-бар, сервис в номер — платно</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="divider"></div>
+
+      <div class="rooms-section" id="rooms">
+        <p class="section-title">Номера</p>
+
+        <!-- контент секции «Номера» (линии сверху больше нет — поправлено в макете) -->
+        <div class="rooms">
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Standard Eco Room</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-people.svg" alt=""><span>до 3 гостей</span></div>
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>25–30 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">Бюджетный вариант, аналогичный стандартному, но без балкона.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Senior Suite</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-people.svg" alt=""><span>до 4 гостей</span></div>
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>39–45 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">Состоит из одной спальни и гостиной (салона) с кухонным уголком.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Premier Suite</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-people.svg" alt=""><span>до 5 гостей</span></div>
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>55–70 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">Просторный номер с двумя спальнями и гостиной с кухней.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Quad Room</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-people.svg" alt=""><span>до 4 гостей</span></div>
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>45–55 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">Номер с двумя спальнями без отдельной гостиной зоны с кухней.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">King Suite</p>
+              <img src="assets/icon-rating.svg" alt="">
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-people.svg" alt=""><span>до 4 гостей</span></div>
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>45–55 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">Люкс с ванной и видом на море.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Three-Bedroom<br>Apartment with Sea View</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>130-140 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">3 спальни, гостиная.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="room">
+            <div class="room-head">
+              <p class="room-title">Two-Bedroom<br>Superior Apartment</p>
+            </div>
+            <div class="room-tags">
+              <div class="badge"><img src="assets/icon-area.svg" alt=""><span>120 м<sup>2</sup></span></div>
+            </div>
+            <p class="room-desc">2 спальни, гостиная</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-section" id="services">
+        <p class="section-title">Услуги</p>
+
+        <!-- контент секции «Услуги» -->
+        <div class="services">
+          <div class="list">
+            <div class="cost">Территория</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>основной ресторан</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>ресторан a la carte (по резервации, платно)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>3 бара</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>крытый бассейн</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>2 открытых бассейна</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>3 водные горки (платно)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>у бассейна полотенца</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>у бассейна зонтики, шезлонги</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>Wi-Fi в лобби</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>обмен валюты</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>крытая парковка</span></div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="cost">Спорт</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>бильярд</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>баскетбол</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>тренажерный зал</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>настольный теннис</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>освещение теннисного корта (платно)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>теннисный корт (платно)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>прокат теннисных ракеток и мячей (платно)</span></div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="cost">Анимация</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>живая музыка бесплатно (в определенные дни)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>тематические вечеринки бесплатно<br>(турецкая ночь, в определенные дни)</span></div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="cost">Для детей</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>детский клуб (4-12 лет)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>детский бассейн: открытый</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>услуги няни: по запросу, платно</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>детская площадка</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>крытый бассейн</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>детская коляска: по запросу, платно</span></div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="cost">SPA</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>сауна</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>турецкая баня (хаммам)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>спа-центр (платно)</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>массаж и пилинг (платно)</span></div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="cost">Платно</div>
+            <div class="badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>спа-центр</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>врач по вызову</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>освещение теннисного корта</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>прачечная</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>водные виды спорта</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>массаж и пилинг</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>теннисный корт</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>прокат теннисных ракеток и мячей</span></div>
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>сквош</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="maps-section" id="map">
+        <p class="section-title">На карте</p>
+
+        <!-- контент секции «На карте» -->
+        <div class="maps">
+          <div class="maps-basemap">
+            <img src="assets/basemap.png" alt="Карта">
+            <div class="maps-cost">
+              <p>Konakli Mh. 301. Sk. Pamuklu Mevkii, Конаклы, Аланья 07491 Турция.</p>
+              <span class="maps-copy"><img src="assets/icon-copy.svg" alt=""></span>
+            </div>
+          </div>
+          <div class="maps-list">
+            <button class="cta" type="button">Открыть на карте</button>
+            <div class="maps-badges">
+              <div class="badge"><img src="assets/dot.svg" alt=""><span>36.581521, 31.8896118</span></div>
+              <div class="badge badge--green"><img src="assets/dot.svg" alt=""><span>+90 242 212 0909</span></div>
+              <div class="badge badge--green"><img src="assets/dot.svg" alt=""><span>https://eliteluxurysuite.com</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Липкая плашка снизу экрана -->
+  <div class="sticky-plate" id="stickyPlate">
+    <div class="plate-row" id="plateToggle">
+      <span class="plate-label" id="plateLabel">Наверх</span>
+      <span class="plate-touch">
+        <svg class="plate-chevron" id="plateChevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M1.646 4.646C1.69245 4.59944 1.74762 4.56249 1.80837 4.53729C1.86911 4.51208 1.93423 4.49911 2 4.49911C2.06577 4.49911 2.13089 4.51208 2.19163 4.53729C2.25238 4.56249 2.30755 4.59944 2.354 4.646L8 10.293L13.646 4.646C13.6925 4.59951 13.7477 4.56264 13.8084 4.53748C13.8692 4.51232 13.9343 4.49937 14 4.49937C14.0657 4.49937 14.1308 4.51232 14.1916 4.53748C14.2523 4.56264 14.3075 4.59951 14.354 4.646C14.4005 4.69249 14.4374 4.74768 14.4625 4.80842C14.4877 4.86916 14.5006 4.93426 14.5006 5C14.5006 5.06574 14.4877 5.13084 14.4625 5.19158C14.4374 5.25232 14.4005 5.30751 14.354 5.354L8.354 11.354C8.30755 11.4006 8.25238 11.4375 8.19163 11.4627C8.13089 11.4879 8.06577 11.5009 8 11.5009C7.93423 11.5009 7.86911 11.4879 7.80837 11.4627C7.74762 11.4375 7.69245 11.4006 7.646 11.354L1.646 5.354C1.59944 5.30755 1.56249 5.25238 1.53729 5.19163C1.51208 5.13089 1.49911 5.06577 1.49911 5C1.49911 4.93423 1.51208 4.86911 1.53729 4.80837C1.56249 4.74762 1.59944 4.69245 1.646 4.646Z" fill="currentColor"/>
+        </svg>
+      </span>
+    </div>
+    <div class="plate-actions">
+      <button class="plate-cta" type="button">
+        <span class="plate-cta-text">Хочу!</span>
+        <span class="plate-price">
+          <span class="plate-price-old">101 569 ₽</span>
+          <span class="plate-price-new">91 412 ₽</span>
+        </span>
+      </button>
+      <button class="plate-fav" type="button" aria-label="В избранное"><img src="assets/icon-heart.svg" alt=""></button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var panels = [
+    document.querySelector('.about'),
+    document.getElementById('rooms'),
+    document.getElementById('services'),
+    document.getElementById('map')
+  ];
+  var headline = document.querySelector('.headline');
+  var tabsBar = document.querySelector('.tabs');
+
+  // порог: секция считается активной, когда её верх ушёл под липкие headline + tabs
+  function limit() {
+    return headline.offsetHeight + tabsBar.offsetHeight + 1;
+  }
+
+  function sync() {
+    var top = limit();
+    var active = 0;
+    panels.forEach(function (panel, i) {
+      if (panel && panel.getBoundingClientRect().top <= top) active = i;
+    });
+    tabs.forEach(function (tab, i) {
+      tab.classList.toggle('tab--active', i === active);
+    });
+  }
+
+  /* клик по вкладке: пока скролл после клика не закончится, скроллспай молчит;
+     через ~200 мс после остановки скролла управление возвращается (без пересчёта,
+     чтобы вкладка не сбивалась); ручной скролл возвращает переключение сразу */
+  var manual = false, relaxTimer;
+
+  function relax() {
+    clearTimeout(relaxTimer);
+    relaxTimer = setTimeout(function () { manual = false; }, 200);
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () {
+      manual = true;
+      relax();
+      tabs.forEach(function (t) { t.classList.remove('tab--active'); });
+      tab.classList.add('tab--active');
+      var panel = panels[i];
+      if (!panel) return;
+      if (panel.tagName === 'DETAILS') panel.open = true; /* раскрыть аккордеон вкладки */
+      var top = panel.getBoundingClientRect().top + window.scrollY - limit();
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* пользовательский скролл (колесо/тач/клавиши) возвращает переключение скроллспаю */
+  ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {
+    window.addEventListener(evt, function () { manual = false; }, { passive: true });
+  });
+
+  window.addEventListener('scroll', function () {
+    if (manual) relax(); else sync();
+  }, { passive: true });
+  window.addEventListener('resize', sync);
+
+  /* липкая плашка */
+  var plate = document.getElementById('stickyPlate');
+  var plateChevron = document.getElementById('plateChevron');
+  var plateToggle = document.getElementById('plateToggle');
+  var expanded = false;
+  var programmatic = false;
+
+  function setExpanded(state) {
+    expanded = state;
+    plate.classList.toggle('expanded', state);
+    plateChevron.classList.toggle('plate-chevron--up', state);
+  }
+
+  // клик по фиксированной строке «Наверх»
+  plateToggle.addEventListener('click', function () {
+    programmatic = true;
+    setExpanded(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () { programmatic = false; }, 1200);
+  });
+
+  // автопереход в развёрнутое состояние при прилипании табов; сворачивание у верха
+  window.addEventListener('scroll', function () {
+    if (programmatic) return;
+    var stuck = tabsBar.getBoundingClientRect().top <= headline.offsetHeight + 1;
+    if (stuck && !expanded) setExpanded(true);
+    if (window.scrollY < 50 && expanded) setExpanded(false);
+  }, { passive: true });
+
+  sync();
+})();
+</script>
+</body>
+</html>

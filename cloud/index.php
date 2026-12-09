@@ -67,10 +67,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_text') {
     <title>Общий текст — alxgk.site</title>
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/png" href="../assets/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/retro.css">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261209">
+    <link rel="stylesheet" href="../assets/retro.css?v=20261209">
     <style>
         * {
             margin: 0;

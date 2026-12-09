@@ -15,10 +15,30 @@
     <meta property="og:image" content="https://alxgk.site/assets/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/retro.css">
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261209">
+    <link rel="stylesheet" href="assets/retro.css?v=20261209">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://alxgk.site/#website",
+                "url": "https://alxgk.site/",
+                "name": "alxgk.site",
+                "description": "Небольшие бесплатные онлайн-инструменты без регистрации: сравнение видеокарт, JSON-парсер, минификатор HTML, разбор User Agent и браузерный шутер.",
+                "inLanguage": "ru",
+                "publisher": { "@id": "https://alxgk.site/#owner" }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://alxgk.site/#owner",
+                "name": "alxgk",
+                "url": "https://alxgk.site/"
+            }
+        ]
+    }
+    </script>
     <style>
         * {
             margin: 0;
@@ -71,7 +91,7 @@
             bottom: 8px;
             width: 10px;
             height: 18px;
-            background: url("assets/sprites/cursor.svg") no-repeat center / contain;
+            background: url("assets/sprites/cursor.svg?v=20261209") no-repeat center / contain;
             transform: rotate(90deg);
             animation: blink 1s steps(2, jump-none) infinite;
         }
@@ -110,7 +130,7 @@
             left: 14px;
             width: 15px;
             height: 27px;
-            background: url("assets/sprites/cursor.svg") no-repeat center / contain;
+            background: url("assets/sprites/cursor.svg?v=20261209") no-repeat center / contain;
             pointer-events: none;
             transition: translate 0.12s steps(3);
             animation: nudge 0.6s steps(2, jump-none) infinite;
@@ -257,49 +277,49 @@
             <ul class="menu-list">
                 <li>
                     <a class="menu-item" href="gpu/">
-                        <img class="sprite" src="assets/sprites/gpu.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/gpu.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Сравнение видеокарт</h3>
                         <p class="menu-desc">Десктопные и ноутбучные карты NVIDIA, AMD и Intel 2013–2025. До шести моделей рядом: характеристики и относительная скорость.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="json-parser/">
-                        <img class="sprite" src="assets/sprites/json.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/json.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">JSON-парсер</h3>
                         <p class="menu-desc">Проверяет и форматирует JSON, показывает его сворачиваемым деревом с подсветкой. Умеет убрать лишний текст перед JSON.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="html-minifier/">
-                        <img class="sprite" src="assets/sprites/html.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/html.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Минификатор HTML</h3>
                         <p class="menu-desc">Сжимает и чистит HTML: комментарии, скрипты, стили, классы Tailwind, лишние пробелы. Что удалять — выбираете сами.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="user-agent/">
-                        <img class="sprite" src="assets/sprites/ua.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/ua.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Мой User Agent</h3>
                         <p class="menu-desc">Показывает User Agent вашего браузера и разбирает любой другой: браузер, ОС, устройство, движок.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="cloud/">
-                        <img class="sprite" src="assets/sprites/cloud.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/cloud.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Общий текст</h3>
                         <p class="menu-desc">Сохраните текст на одном устройстве и откройте на другом. Текст один на всех и виден каждому, кто зайдёт на страницу.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="vin-code/">
-                        <img class="sprite" src="assets/sprites/key.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/key.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Инженерный код Q05 Max</h3>
                         <p class="menu-desc">Для электромобиля Q05 Max: считает код вида *#04173098#* по VIN или его последним шести символам. Формула расчёта — на странице.</p>
                     </a>
                 </li>
                 <li>
                     <a class="menu-item" href="game-forest/">
-                        <img class="sprite" src="assets/sprites/forest.svg" width="64" height="64" alt="">
+                        <img class="sprite" src="assets/sprites/forest.svg?v=20261209" width="64" height="64" alt="">
                         <h3 class="menu-name">Black Forest</h3>
                         <p class="menu-desc">Шутер от первого лица в тёмном лесу, прямо в браузере. Управление — WASD и мышь.</p>
                     </a>

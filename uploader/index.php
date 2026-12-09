@@ -7,11 +7,9 @@
     <title>Загрузка картинок — alxgk.site</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="../assets/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/retro.css">
-    <link href="index.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261209">
+    <link rel="stylesheet" href="../assets/retro.css?v=20261209">
+    <link href="index.css?v=20261209" rel="stylesheet">
 </head>
 <body>
 <nav class="nav">
@@ -58,7 +56,7 @@
             </div>
         </div>
     </div>
-    <script src="upload.js"></script>
+    <script src="upload.js?v=20261209"></script>
 </div>
 <div class="rules">
     <b>Правила использования:</b>

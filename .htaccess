@@ -1,4 +1,3 @@
-
 RewriteEngine on
 
 RewriteOptions inherit
@@ -7,23 +6,60 @@ RedirectMatch 404 /\.git
 RedirectMatch 404 ^/tools/
 RedirectMatch 404 \.md$
 
+ErrorDocument 404 /404.html
+
+# TLS ends in front of Apache, so mod_dir would add the slash on http://.
+# Emit the canonical https URL ourselves, before the www rule, so
+# www.alxgk.site/gpu becomes https://alxgk.site/gpu/ in one step.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://alxgk.site/$1/ [R=301,L]
+
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
+RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
+RewriteRule ^ https://alxgk.site%{REQUEST_URI} [R=301,L]
+
+AddType font/woff2 .woff2
+AddType image/x-icon .ico
+
+<IfModule mod_headers.c>
+    Header always edit Location "^http://alxgk\\.site" "https://alxgk.site"
+    Header always edit Location "^http://www\\.alxgk\\.site" "https://alxgk.site"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'"
+    <FilesMatch "\.(css|js|mjs|svg|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "public, max-age=300"
+        Header unset Expires
+    </FilesMatch>
+    <Files "404.html">
+        Header set Cache-Control "no-cache"
+        Header unset Expires
+    </Files>
+</IfModule>
+
 <IfModule mod_expires.c>
-ExpiresActive On
-ExpiresByType image/jpg "access 1 year"
-ExpiresByType image/jpeg "access 1 year"
-ExpiresByType image/gif "access 1 year"
-ExpiresByType image/png "access 1 year"
-ExpiresByType text/css "access plus 0 seconds"
-ExpiresByType image/svg+xml "access plus 0 seconds"
-ExpiresByType text/html "access plus 0 seconds"
-ExpiresByType application/pdf "access 1 month"
-ExpiresByType text/javascript "access plus 0 seconds"
-ExpiresByType application/javascript "access plus 0 seconds"
-ExpiresByType text/x-javascript "access plus 0 seconds"
-ExpiresByType application/x-shockwave-flash "access 1 month"
-ExpiresByType image/x-icon "access 1 year"
-ExpiresDefault "access 1 month"
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/x-javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/x-shockwave-flash "access plus 1 month"
+    ExpiresDefault "access plus 1 month"
 </IfModule>

@@ -14,10 +14,852 @@
     <meta property="og:image" content="https://alxgk.site/assets/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../assets/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/retro.css">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261209">
+    <link rel="stylesheet" href="../assets/retro.css?v=20261209">
+    <script type="application/ld+json" id="gpu-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://alxgk.site/gpu/#app",
+      "name": "Сравнение видеокарт",
+      "url": "https://alxgk.site/gpu/",
+      "description": "Сравнение десктопных и ноутбучных видеокарт NVIDIA, AMD и Intel: характеристики и индекс растеризации.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for the interactive table. The catalog is in the HTML.",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "isPartOf": {
+        "@id": "https://alxgk.site/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://alxgk.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Сравнение видеокарт",
+          "item": "https://alxgk.site/gpu/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое индекс в таблице?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Индекс — относительная скорость растеризации по сводке TechPowerUp, приведённая к 100. 100 получает самая быстрая карта в базе. Полоска в выбранном сравнении считается отдельно: это доля от самой быстрой карты именно в этой группе, а не от всей базы. Для карт уровня GeForce RTX 3080 и выше в исходной сводке больше вес у разрешения 4K."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Учитываются ли трассировка, DLSS и FSR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Индекс описывает растеризацию. Трассировка лучей, DLSS, FSR и генерация кадров в него не входят. Числа RT-блоков и Tensor / AI у NVIDIA, AMD и Intel считаются по-разному, поэтому сравнивать эти строки между производителями напрямую не стоит."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Откуда частоты, TDP и питание?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У десктопных карт указаны референсные частоты, питание и TDP. У Radeon RX 5000 и новее нижняя частота — Game Clock. У ноутбучных карт в строке TDP стоит верхний TGP: в конкретном ноутбуке лимит часто ниже, и скорость тоже. Партнёрские десктопные карты могут отличаться от референса по частоте и разъёму питания."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как сравнить конкретные модели?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Введите часть названия в поле поиска, например 4070, и добавьте до шести карт. Готовые пары перечислены под каталогом, у каждой есть отдельная страница. Ссылка на выбранный набор копируется внизу инструмента: в адресе это параметр cards."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Видеокарты в базе",
+      "numberOfItems": 126,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GeForce GTX 750 Ti",
+          "url": "https://alxgk.site/gpu/gtx-750-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GeForce GTX 960",
+          "url": "https://alxgk.site/gpu/gtx-960/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GeForce GTX 970",
+          "url": "https://alxgk.site/gpu/gtx-970/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "GeForce GTX 980",
+          "url": "https://alxgk.site/gpu/gtx-980/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "GeForce GTX 980 Ti",
+          "url": "https://alxgk.site/gpu/gtx-980-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "GeForce GTX 1050",
+          "url": "https://alxgk.site/gpu/gtx-1050/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "GeForce GTX 1050 Ti",
+          "url": "https://alxgk.site/gpu/gtx-1050-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "GeForce GTX 1060 6 ГБ",
+          "url": "https://alxgk.site/gpu/gtx-1060-6gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "GeForce GTX 1070",
+          "url": "https://alxgk.site/gpu/gtx-1070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "GeForce GTX 1080",
+          "url": "https://alxgk.site/gpu/gtx-1080/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "GeForce GTX 1080 Ti",
+          "url": "https://alxgk.site/gpu/gtx-1080-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "GeForce GTX 1650",
+          "url": "https://alxgk.site/gpu/gtx-1650/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "GeForce GTX 1650 Super",
+          "url": "https://alxgk.site/gpu/gtx-1650-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "GeForce GTX 1660",
+          "url": "https://alxgk.site/gpu/gtx-1660/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "GeForce GTX 1660 Super",
+          "url": "https://alxgk.site/gpu/gtx-1660-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "GeForce GTX 1660 Ti",
+          "url": "https://alxgk.site/gpu/gtx-1660-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "GeForce RTX 2060",
+          "url": "https://alxgk.site/gpu/rtx-2060/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "GeForce RTX 2060 Super",
+          "url": "https://alxgk.site/gpu/rtx-2060-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "GeForce RTX 2070",
+          "url": "https://alxgk.site/gpu/rtx-2070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "GeForce RTX 2070 Super",
+          "url": "https://alxgk.site/gpu/rtx-2070-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "GeForce RTX 2080",
+          "url": "https://alxgk.site/gpu/rtx-2080/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "GeForce RTX 2080 Super",
+          "url": "https://alxgk.site/gpu/rtx-2080-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "GeForce RTX 2080 Ti",
+          "url": "https://alxgk.site/gpu/rtx-2080-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "GeForce RTX 3050",
+          "url": "https://alxgk.site/gpu/rtx-3050/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "GeForce RTX 3060",
+          "url": "https://alxgk.site/gpu/rtx-3060/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "GeForce RTX 3060 Ti",
+          "url": "https://alxgk.site/gpu/rtx-3060-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "GeForce RTX 3070",
+          "url": "https://alxgk.site/gpu/rtx-3070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "GeForce RTX 3070 Ti",
+          "url": "https://alxgk.site/gpu/rtx-3070-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "GeForce RTX 3080",
+          "url": "https://alxgk.site/gpu/rtx-3080/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "GeForce RTX 3080 12 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-3080-12gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "GeForce RTX 3080 Ti",
+          "url": "https://alxgk.site/gpu/rtx-3080-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "GeForce RTX 3090",
+          "url": "https://alxgk.site/gpu/rtx-3090/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "GeForce RTX 3090 Ti",
+          "url": "https://alxgk.site/gpu/rtx-3090-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "GeForce RTX 4060",
+          "url": "https://alxgk.site/gpu/rtx-4060/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "GeForce RTX 4060 Ti",
+          "url": "https://alxgk.site/gpu/rtx-4060-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "name": "GeForce RTX 4060 Ti 16 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-4060-ti-16gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "name": "GeForce RTX 4070",
+          "url": "https://alxgk.site/gpu/rtx-4070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "name": "GeForce RTX 4070 Super",
+          "url": "https://alxgk.site/gpu/rtx-4070-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "name": "GeForce RTX 4070 Ti",
+          "url": "https://alxgk.site/gpu/rtx-4070-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "name": "GeForce RTX 4070 Ti Super",
+          "url": "https://alxgk.site/gpu/rtx-4070-ti-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 41,
+          "name": "GeForce RTX 4080",
+          "url": "https://alxgk.site/gpu/rtx-4080/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 42,
+          "name": "GeForce RTX 4080 Super",
+          "url": "https://alxgk.site/gpu/rtx-4080-super/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 43,
+          "name": "GeForce RTX 4090",
+          "url": "https://alxgk.site/gpu/rtx-4090/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 44,
+          "name": "GeForce RTX 5050",
+          "url": "https://alxgk.site/gpu/rtx-5050/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 45,
+          "name": "GeForce RTX 5060",
+          "url": "https://alxgk.site/gpu/rtx-5060/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 46,
+          "name": "GeForce RTX 5060 Ti 8 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-5060-ti-8gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 47,
+          "name": "GeForce RTX 5060 Ti 16 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-5060-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 48,
+          "name": "GeForce RTX 5070",
+          "url": "https://alxgk.site/gpu/rtx-5070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 49,
+          "name": "GeForce RTX 5070 Ti",
+          "url": "https://alxgk.site/gpu/rtx-5070-ti/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 50,
+          "name": "GeForce RTX 5080",
+          "url": "https://alxgk.site/gpu/rtx-5080/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 51,
+          "name": "GeForce RTX 5090",
+          "url": "https://alxgk.site/gpu/rtx-5090/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 52,
+          "name": "Radeon R9 290",
+          "url": "https://alxgk.site/gpu/r9-290/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 53,
+          "name": "Radeon R9 290X",
+          "url": "https://alxgk.site/gpu/r9-290x/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 54,
+          "name": "Radeon R9 390",
+          "url": "https://alxgk.site/gpu/r9-390/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 55,
+          "name": "Radeon R9 390X",
+          "url": "https://alxgk.site/gpu/r9-390x/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 56,
+          "name": "Radeon RX Vega 56",
+          "url": "https://alxgk.site/gpu/rx-vega-56/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 57,
+          "name": "Radeon RX Vega 64",
+          "url": "https://alxgk.site/gpu/rx-vega-64/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 58,
+          "name": "Radeon VII",
+          "url": "https://alxgk.site/gpu/radeon-vii/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 59,
+          "name": "Radeon RX 570",
+          "url": "https://alxgk.site/gpu/rx-570/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 60,
+          "name": "Radeon RX 580",
+          "url": "https://alxgk.site/gpu/rx-580/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 61,
+          "name": "Radeon RX 590",
+          "url": "https://alxgk.site/gpu/rx-590/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 62,
+          "name": "Radeon RX 5600 XT",
+          "url": "https://alxgk.site/gpu/rx-5600-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 63,
+          "name": "Radeon RX 5700",
+          "url": "https://alxgk.site/gpu/rx-5700/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 64,
+          "name": "Radeon RX 5700 XT",
+          "url": "https://alxgk.site/gpu/rx-5700-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 65,
+          "name": "Radeon RX 6400",
+          "url": "https://alxgk.site/gpu/rx-6400/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 66,
+          "name": "Radeon RX 6500 XT",
+          "url": "https://alxgk.site/gpu/rx-6500-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 67,
+          "name": "Radeon RX 6600",
+          "url": "https://alxgk.site/gpu/rx-6600/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 68,
+          "name": "Radeon RX 6600 XT",
+          "url": "https://alxgk.site/gpu/rx-6600-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 69,
+          "name": "Radeon RX 6650 XT",
+          "url": "https://alxgk.site/gpu/rx-6650-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 70,
+          "name": "Radeon RX 6700",
+          "url": "https://alxgk.site/gpu/rx-6700/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 71,
+          "name": "Radeon RX 6700 XT",
+          "url": "https://alxgk.site/gpu/rx-6700-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 72,
+          "name": "Radeon RX 6750 XT",
+          "url": "https://alxgk.site/gpu/rx-6750-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 73,
+          "name": "Radeon RX 6750 GRE 10 ГБ",
+          "url": "https://alxgk.site/gpu/rx-6750-gre-10gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 74,
+          "name": "Radeon RX 6750 GRE 12 ГБ",
+          "url": "https://alxgk.site/gpu/rx-6750-gre-12gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 75,
+          "name": "Radeon RX 6800",
+          "url": "https://alxgk.site/gpu/rx-6800/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 76,
+          "name": "Radeon RX 6800 XT",
+          "url": "https://alxgk.site/gpu/rx-6800-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 77,
+          "name": "Radeon RX 6900 XT",
+          "url": "https://alxgk.site/gpu/rx-6900-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 78,
+          "name": "Radeon RX 6950 XT",
+          "url": "https://alxgk.site/gpu/rx-6950-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 79,
+          "name": "Radeon RX 7600",
+          "url": "https://alxgk.site/gpu/rx-7600/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 80,
+          "name": "Radeon RX 7600 XT",
+          "url": "https://alxgk.site/gpu/rx-7600-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 81,
+          "name": "Radeon RX 7650 GRE",
+          "url": "https://alxgk.site/gpu/rx-7650-gre/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 82,
+          "name": "Radeon RX 7700 XT",
+          "url": "https://alxgk.site/gpu/rx-7700-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 83,
+          "name": "Radeon RX 7800 XT",
+          "url": "https://alxgk.site/gpu/rx-7800-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 84,
+          "name": "Radeon RX 7900 XT",
+          "url": "https://alxgk.site/gpu/rx-7900-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 85,
+          "name": "Radeon RX 7900 XTX",
+          "url": "https://alxgk.site/gpu/rx-7900-xtx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 86,
+          "name": "Radeon RX 7900 GRE",
+          "url": "https://alxgk.site/gpu/rx-7900-gre/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 87,
+          "name": "Radeon RX 9060",
+          "url": "https://alxgk.site/gpu/rx-9060/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 88,
+          "name": "Radeon RX 9060 XT 8 ГБ",
+          "url": "https://alxgk.site/gpu/rx-9060-xt-8gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 89,
+          "name": "Radeon RX 9060 XT 16 ГБ",
+          "url": "https://alxgk.site/gpu/rx-9060-xt-16gb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 90,
+          "name": "Radeon RX 9070",
+          "url": "https://alxgk.site/gpu/rx-9070/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 91,
+          "name": "Radeon RX 9070 XT",
+          "url": "https://alxgk.site/gpu/rx-9070-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 92,
+          "name": "Arc A380",
+          "url": "https://alxgk.site/gpu/arc-a380/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 93,
+          "name": "Arc A580",
+          "url": "https://alxgk.site/gpu/arc-a580/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 94,
+          "name": "Arc A750",
+          "url": "https://alxgk.site/gpu/arc-a750/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 95,
+          "name": "Arc A770 16 ГБ",
+          "url": "https://alxgk.site/gpu/arc-a770/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 96,
+          "name": "Arc B570",
+          "url": "https://alxgk.site/gpu/arc-b570/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 97,
+          "name": "Arc B580",
+          "url": "https://alxgk.site/gpu/arc-b580/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 98,
+          "name": "GeForce GTX 1650 Laptop",
+          "url": "https://alxgk.site/gpu/gtx-1650-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 99,
+          "name": "GeForce GTX 1660 Ti Laptop",
+          "url": "https://alxgk.site/gpu/gtx-1660-ti-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 100,
+          "name": "GeForce RTX 2060 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-2060-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 101,
+          "name": "GeForce RTX 2070 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-2070-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 102,
+          "name": "GeForce RTX 2070 Super Laptop",
+          "url": "https://alxgk.site/gpu/rtx-2070-super-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 103,
+          "name": "GeForce RTX 3050 Laptop 4 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-3050-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 104,
+          "name": "GeForce RTX 3050 Ti Laptop",
+          "url": "https://alxgk.site/gpu/rtx-3050-ti-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 105,
+          "name": "GeForce RTX 3060 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-3060-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 106,
+          "name": "GeForce RTX 3070 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-3070-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 107,
+          "name": "GeForce RTX 3070 Ti Laptop",
+          "url": "https://alxgk.site/gpu/rtx-3070-ti-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 108,
+          "name": "GeForce RTX 3080 Laptop 16 ГБ",
+          "url": "https://alxgk.site/gpu/rtx-3080-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 109,
+          "name": "GeForce RTX 3080 Ti Laptop",
+          "url": "https://alxgk.site/gpu/rtx-3080-ti-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 110,
+          "name": "GeForce RTX 4050 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-4050-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 111,
+          "name": "GeForce RTX 4060 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-4060-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 112,
+          "name": "GeForce RTX 4070 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-4070-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 113,
+          "name": "GeForce RTX 4080 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-4080-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 114,
+          "name": "GeForce RTX 4090 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-4090-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 115,
+          "name": "GeForce RTX 5050 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5050-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 116,
+          "name": "GeForce RTX 5060 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5060-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 117,
+          "name": "GeForce RTX 5070 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5070-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 118,
+          "name": "GeForce RTX 5070 Ti Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5070-ti-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 119,
+          "name": "GeForce RTX 5080 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5080-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 120,
+          "name": "GeForce RTX 5090 Laptop",
+          "url": "https://alxgk.site/gpu/rtx-5090-laptop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 121,
+          "name": "Radeon RX 6600M",
+          "url": "https://alxgk.site/gpu/rx-6600m/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 122,
+          "name": "Radeon RX 6700M",
+          "url": "https://alxgk.site/gpu/rx-6700m/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 123,
+          "name": "Radeon RX 6800M",
+          "url": "https://alxgk.site/gpu/rx-6800m/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 124,
+          "name": "Radeon RX 7600M XT",
+          "url": "https://alxgk.site/gpu/rx-7600m-xt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 125,
+          "name": "Radeon RX 7900M",
+          "url": "https://alxgk.site/gpu/rx-7900m/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 126,
+          "name": "Arc A770M",
+          "url": "https://alxgk.site/gpu/arc-a770m/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -472,25 +1314,26 @@
         <a href="../">Главная</a>
     </nav>
     <main class="page">
+        <p class="crumbs"><a href="../">Главная</a> / Сравнение видеокарт</p>
         <h1 class="page-title">Сравнение видеокарт</h1>
         <p class="lede">Десктопные и ноутбучные карты 2013–2025. Выберите до шести и смотрите характеристики рядом. Полоска — доля от самой быстрой карты в этом сравнении.</p>
 
         <div class="toolbar window-open">
             <div class="picker">
                 <label class="visually-hidden" for="q">Найти видеокарту</label>
-                <input id="q" class="q" type="search" placeholder="Название, например 4070" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="menu" aria-autocomplete="list">
+                <input id="q" class="q" type="text" placeholder="Название, например 4070" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="menu" aria-autocomplete="list">
                 <div id="menu" class="menu" role="listbox" hidden></div>
             </div>
             <div id="vendors" class="vendors" role="radiogroup" aria-label="Производитель">
-                <button type="button" data-vendor="" class="is-on" aria-checked="true">Все</button>
-                <button type="button" data-vendor="NVIDIA" aria-checked="false">NVIDIA</button>
-                <button type="button" data-vendor="AMD" aria-checked="false">AMD</button>
-                <button type="button" data-vendor="Intel" aria-checked="false">Intel</button>
+                <button type="button" role="radio" data-vendor="" class="is-on" aria-checked="true">Все</button>
+                <button type="button" role="radio" data-vendor="NVIDIA" aria-checked="false">NVIDIA</button>
+                <button type="button" role="radio" data-vendor="AMD" aria-checked="false">AMD</button>
+                <button type="button" role="radio" data-vendor="Intel" aria-checked="false">Intel</button>
             </div>
             <div id="segments" class="vendors" role="radiogroup" aria-label="Сегмент">
-                <button type="button" data-segment="" class="is-on" aria-checked="true">Все</button>
-                <button type="button" data-segment="desktop" aria-checked="false">Десктоп</button>
-                <button type="button" data-segment="laptop" aria-checked="false">Ноутбуки</button>
+                <button type="button" role="radio" data-segment="" class="is-on" aria-checked="true">Все</button>
+                <button type="button" role="radio" data-segment="desktop" aria-checked="false">Десктоп</button>
+                <button type="button" role="radio" data-segment="laptop" aria-checked="false">Ноутбуки</button>
             </div>
         </div>
 
@@ -511,9 +1354,9 @@
 
         <div class="controls">
             <div id="presets" class="seg" role="radiogroup" aria-label="Какие строки показать">
-                <button type="button" data-preset="main" aria-checked="false">Главное</button>
-                <button type="button" data-preset="all" aria-checked="false">Все строки</button>
-                <button type="button" data-preset="custom" aria-checked="false">Свои</button>
+                <button type="button" role="radio" data-preset="main" aria-checked="false">Главное</button>
+                <button type="button" role="radio" data-preset="all" aria-checked="false">Все строки</button>
+                <button type="button" role="radio" data-preset="custom" aria-checked="false">Свои</button>
             </div>
         </div>
         <div id="custom" class="custom" hidden></div>
@@ -527,6 +1370,1183 @@
         </div>
 
         <p class="note">Полоска — доля от самой быстрой карты в этом сравнении, по растиризации TechPowerUp. Для карт уровня RTX 3080 и выше в их сводке больше вес у 4K. Трассировка, DLSS и FSR не входят. У ноутбучных карт в TDP указан верхний TGP: в конкретном ноутбуке он часто ниже. Частоты, питание и TDP десктопных карт — референсные. У Radeon RX 5000 и новее нижняя частота — Game Clock. RT-блоки и Tensor / AI у NVIDIA, AMD и Intel считаются по-разному.</p>
+
+        <section class="guide" id="catalog">
+            <h2 id="catalog-title">Все видеокарты в базе</h2>
+            <p>Полный список лежит в HTML и не зависит от скрипта сравнения. Индекс — относительная скорость растеризации: 100 у самой быстрой карты в базе. Ссылка в названии открывает страницу модели со всеми характеристиками.</p>
+            <!-- gpu-build:catalog:start -->
+<div class="window data-wrap"><table class="data-table">
+<thead><tr><th>Модель</th><th>Производитель</th><th>Тип</th><th>Год</th><th>Память</th><th>TDP</th><th>Индекс</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="gtx-750-ti/">GeForce GTX 750 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2014</td>
+<td>2 ГБ GDDR5</td>
+<td>60 Вт</td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="gtx-960/">GeForce GTX 960</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2015</td>
+<td>2 ГБ GDDR5</td>
+<td>120 Вт</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="gtx-970/">GeForce GTX 970</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2014</td>
+<td>4 ГБ GDDR5</td>
+<td>145 Вт</td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="gtx-980/">GeForce GTX 980</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2014</td>
+<td>4 ГБ GDDR5</td>
+<td>165 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="gtx-980-ti/">GeForce GTX 980 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2015</td>
+<td>6 ГБ GDDR5</td>
+<td>250 Вт</td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="gtx-1050/">GeForce GTX 1050</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2016</td>
+<td>2 ГБ GDDR5</td>
+<td>75 Вт</td>
+<td>5</td>
+</tr>
+<tr>
+<td><a href="gtx-1050-ti/">GeForce GTX 1050 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2016</td>
+<td>4 ГБ GDDR5</td>
+<td>75 Вт</td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="gtx-1060-6gb/">GeForce GTX 1060 6 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2016</td>
+<td>6 ГБ GDDR5</td>
+<td>120 Вт</td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="gtx-1070/">GeForce GTX 1070</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2016</td>
+<td>8 ГБ GDDR5</td>
+<td>150 Вт</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="gtx-1080/">GeForce GTX 1080</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2016</td>
+<td>8 ГБ GDDR5X</td>
+<td>180 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="gtx-1080-ti/">GeForce GTX 1080 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2017</td>
+<td>11 ГБ GDDR5X</td>
+<td>250 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="gtx-1650/">GeForce GTX 1650</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>4 ГБ GDDR5</td>
+<td>75 Вт</td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="gtx-1650-super/">GeForce GTX 1650 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>4 ГБ GDDR6</td>
+<td>100 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="gtx-1660/">GeForce GTX 1660</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>6 ГБ GDDR5</td>
+<td>120 Вт</td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="gtx-1660-super/">GeForce GTX 1660 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>6 ГБ GDDR6</td>
+<td>125 Вт</td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="gtx-1660-ti/">GeForce GTX 1660 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>6 ГБ GDDR6</td>
+<td>120 Вт</td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="rtx-2060/">GeForce RTX 2060</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>6 ГБ GDDR6</td>
+<td>160 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="rtx-2060-super/">GeForce RTX 2060 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>175 Вт</td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="rtx-2070/">GeForce RTX 2070</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2018</td>
+<td>8 ГБ GDDR6</td>
+<td>175 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="rtx-2070-super/">GeForce RTX 2070 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>215 Вт</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="rtx-2080/">GeForce RTX 2080</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2018</td>
+<td>8 ГБ GDDR6</td>
+<td>215 Вт</td>
+<td>23</td>
+</tr>
+<tr>
+<td><a href="rtx-2080-super/">GeForce RTX 2080 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>250 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rtx-2080-ti/">GeForce RTX 2080 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2018</td>
+<td>11 ГБ GDDR6</td>
+<td>250 Вт</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="rtx-3050/">GeForce RTX 3050</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>8 ГБ GDDR6</td>
+<td>130 Вт</td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="rtx-3060/">GeForce RTX 3060</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>12 ГБ GDDR6</td>
+<td>170 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="rtx-3060-ti/">GeForce RTX 3060 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>8 ГБ GDDR6</td>
+<td>200 Вт</td>
+<td>27</td>
+</tr>
+<tr>
+<td><a href="rtx-3070/">GeForce RTX 3070</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>8 ГБ GDDR6</td>
+<td>220 Вт</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="rtx-3070-ti/">GeForce RTX 3070 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>8 ГБ GDDR6X</td>
+<td>290 Вт</td>
+<td>33</td>
+</tr>
+<tr>
+<td><a href="rtx-3080/">GeForce RTX 3080</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>10 ГБ GDDR6X</td>
+<td>320 Вт</td>
+<td>39</td>
+</tr>
+<tr>
+<td><a href="rtx-3080-12gb/">GeForce RTX 3080 12 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>12 ГБ GDDR6X</td>
+<td>350 Вт</td>
+<td>42</td>
+</tr>
+<tr>
+<td><a href="rtx-3080-ti/">GeForce RTX 3080 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>12 ГБ GDDR6X</td>
+<td>350 Вт</td>
+<td>44</td>
+</tr>
+<tr>
+<td><a href="rtx-3090/">GeForce RTX 3090</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>24 ГБ GDDR6X</td>
+<td>350 Вт</td>
+<td>44</td>
+</tr>
+<tr>
+<td><a href="rtx-3090-ti/">GeForce RTX 3090 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>24 ГБ GDDR6X</td>
+<td>450 Вт</td>
+<td>49</td>
+</tr>
+<tr>
+<td><a href="rtx-4060/">GeForce RTX 4060</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rtx-4060-ti/">GeForce RTX 4060 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>160 Вт</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="rtx-4060-ti-16gb/">GeForce RTX 4060 Ti 16 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>16 ГБ GDDR6</td>
+<td>165 Вт</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="rtx-4070/">GeForce RTX 4070</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>12 ГБ GDDR6X</td>
+<td>200 Вт</td>
+<td>40</td>
+</tr>
+<tr>
+<td><a href="rtx-4070-super/">GeForce RTX 4070 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2024</td>
+<td>12 ГБ GDDR6X</td>
+<td>220 Вт</td>
+<td>42</td>
+</tr>
+<tr>
+<td><a href="rtx-4070-ti/">GeForce RTX 4070 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>12 ГБ GDDR6X</td>
+<td>285 Вт</td>
+<td>45</td>
+</tr>
+<tr>
+<td><a href="rtx-4070-ti-super/">GeForce RTX 4070 Ti Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2024</td>
+<td>16 ГБ GDDR6X</td>
+<td>285 Вт</td>
+<td>50</td>
+</tr>
+<tr>
+<td><a href="rtx-4080/">GeForce RTX 4080</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>16 ГБ GDDR6X</td>
+<td>320 Вт</td>
+<td>58</td>
+</tr>
+<tr>
+<td><a href="rtx-4080-super/">GeForce RTX 4080 Super</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2024</td>
+<td>16 ГБ GDDR6X</td>
+<td>320 Вт</td>
+<td>59</td>
+</tr>
+<tr>
+<td><a href="rtx-4090/">GeForce RTX 4090</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>24 ГБ GDDR6X</td>
+<td>450 Вт</td>
+<td>76</td>
+</tr>
+<tr>
+<td><a href="rtx-5050/">GeForce RTX 5050</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR6</td>
+<td>130 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rtx-5060/">GeForce RTX 5060</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR7</td>
+<td>145 Вт</td>
+<td>30</td>
+</tr>
+<tr>
+<td><a href="rtx-5060-ti-8gb/">GeForce RTX 5060 Ti 8 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR7</td>
+<td>180 Вт</td>
+<td>35</td>
+</tr>
+<tr>
+<td><a href="rtx-5060-ti/">GeForce RTX 5060 Ti 16 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR7</td>
+<td>180 Вт</td>
+<td>35</td>
+</tr>
+<tr>
+<td><a href="rtx-5070/">GeForce RTX 5070</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>12 ГБ GDDR7</td>
+<td>250 Вт</td>
+<td>45</td>
+</tr>
+<tr>
+<td><a href="rtx-5070-ti/">GeForce RTX 5070 Ti</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR7</td>
+<td>300 Вт</td>
+<td>57</td>
+</tr>
+<tr>
+<td><a href="rtx-5080/">GeForce RTX 5080</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR7</td>
+<td>360 Вт</td>
+<td>66</td>
+</tr>
+<tr>
+<td><a href="rtx-5090/">GeForce RTX 5090</a></td>
+<td>NVIDIA</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>32 ГБ GDDR7</td>
+<td>575 Вт</td>
+<td>100</td>
+</tr>
+<tr>
+<td><a href="r9-290/">Radeon R9 290</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2013</td>
+<td>4 ГБ GDDR5</td>
+<td>250 Вт</td>
+<td>9</td>
+</tr>
+<tr>
+<td><a href="r9-290x/">Radeon R9 290X</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2013</td>
+<td>4 ГБ GDDR5</td>
+<td>290 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="r9-390/">Radeon R9 390</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2015</td>
+<td>8 ГБ GDDR5</td>
+<td>275 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="r9-390x/">Radeon R9 390X</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2015</td>
+<td>8 ГБ GDDR5</td>
+<td>275 Вт</td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="rx-vega-56/">Radeon RX Vega 56</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2017</td>
+<td>8 ГБ HBM2</td>
+<td>210 Вт</td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="rx-vega-64/">Radeon RX Vega 64</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2017</td>
+<td>8 ГБ HBM2</td>
+<td>295 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="radeon-vii/">Radeon VII</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>16 ГБ HBM2</td>
+<td>300 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="rx-570/">Radeon RX 570</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2017</td>
+<td>4 ГБ GDDR5</td>
+<td>150 Вт</td>
+<td>9</td>
+</tr>
+<tr>
+<td><a href="rx-580/">Radeon RX 580</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2017</td>
+<td>8 ГБ GDDR5</td>
+<td>185 Вт</td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="rx-590/">Radeon RX 590</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2018</td>
+<td>8 ГБ GDDR5</td>
+<td>225 Вт</td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="rx-5600-xt/">Radeon RX 5600 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>6 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>17</td>
+</tr>
+<tr>
+<td><a href="rx-5700/">Radeon RX 5700</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>180 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="rx-5700-xt/">Radeon RX 5700 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>225 Вт</td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="rx-6400/">Radeon RX 6400</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>4 ГБ GDDR6</td>
+<td>53 Вт</td>
+<td>7</td>
+</tr>
+<tr>
+<td><a href="rx-6500-xt/">Radeon RX 6500 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>4 ГБ GDDR6</td>
+<td>113 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="rx-6600/">Radeon RX 6600</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>8 ГБ GDDR6</td>
+<td>132 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="rx-6600-xt/">Radeon RX 6600 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>8 ГБ GDDR6</td>
+<td>160 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="rx-6650-xt/">Radeon RX 6650 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>8 ГБ GDDR6</td>
+<td>180 Вт</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="rx-6700/">Radeon RX 6700</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>10 ГБ GDDR6</td>
+<td>175 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rx-6700-xt/">Radeon RX 6700 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2021</td>
+<td>12 ГБ GDDR6</td>
+<td>230 Вт</td>
+<td>27</td>
+</tr>
+<tr>
+<td><a href="rx-6750-xt/">Radeon RX 6750 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>12 ГБ GDDR6</td>
+<td>250 Вт</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="rx-6750-gre-10gb/">Radeon RX 6750 GRE 10 ГБ</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>10 ГБ GDDR6</td>
+<td>170 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rx-6750-gre-12gb/">Radeon RX 6750 GRE 12 ГБ</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>12 ГБ GDDR6</td>
+<td>230 Вт</td>
+<td>27</td>
+</tr>
+<tr>
+<td><a href="rx-6800/">Radeon RX 6800</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>16 ГБ GDDR6</td>
+<td>250 Вт</td>
+<td>32</td>
+</tr>
+<tr>
+<td><a href="rx-6800-xt/">Radeon RX 6800 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>16 ГБ GDDR6</td>
+<td>300 Вт</td>
+<td>37</td>
+</tr>
+<tr>
+<td><a href="rx-6900-xt/">Radeon RX 6900 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2020</td>
+<td>16 ГБ GDDR6</td>
+<td>300 Вт</td>
+<td>40</td>
+</tr>
+<tr>
+<td><a href="rx-6950-xt/">Radeon RX 6950 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>16 ГБ GDDR6</td>
+<td>335 Вт</td>
+<td>41</td>
+</tr>
+<tr>
+<td><a href="rx-7600/">Radeon RX 7600</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>165 Вт</td>
+<td>23</td>
+</tr>
+<tr>
+<td><a href="rx-7600-xt/">Radeon RX 7600 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2024</td>
+<td>16 ГБ GDDR6</td>
+<td>190 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rx-7650-gre/">Radeon RX 7650 GRE</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR6</td>
+<td>170 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rx-7700-xt/">Radeon RX 7700 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>12 ГБ GDDR6</td>
+<td>245 Вт</td>
+<td>34</td>
+</tr>
+<tr>
+<td><a href="rx-7800-xt/">Radeon RX 7800 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>16 ГБ GDDR6</td>
+<td>263 Вт</td>
+<td>39</td>
+</tr>
+<tr>
+<td><a href="rx-7900-xt/">Radeon RX 7900 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>20 ГБ GDDR6</td>
+<td>315 Вт</td>
+<td>50</td>
+</tr>
+<tr>
+<td><a href="rx-7900-xtx/">Radeon RX 7900 XTX</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>24 ГБ GDDR6</td>
+<td>355 Вт</td>
+<td>58</td>
+</tr>
+<tr>
+<td><a href="rx-7900-gre/">Radeon RX 7900 GRE</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>16 ГБ GDDR6</td>
+<td>260 Вт</td>
+<td>41</td>
+</tr>
+<tr>
+<td><a href="rx-9060/">Radeon RX 9060</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR6</td>
+<td>132 Вт</td>
+<td>26</td>
+</tr>
+<tr>
+<td><a href="rx-9060-xt-8gb/">Radeon RX 9060 XT 8 ГБ</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>8 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="rx-9060-xt-16gb/">Radeon RX 9060 XT 16 ГБ</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR6</td>
+<td>160 Вт</td>
+<td>33</td>
+</tr>
+<tr>
+<td><a href="rx-9070/">Radeon RX 9070</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR6</td>
+<td>220 Вт</td>
+<td>49</td>
+</tr>
+<tr>
+<td><a href="rx-9070-xt/">Radeon RX 9070 XT</a></td>
+<td>AMD</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>16 ГБ GDDR6</td>
+<td>304 Вт</td>
+<td>55</td>
+</tr>
+<tr>
+<td><a href="arc-a380/">Arc A380</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>6 ГБ GDDR6</td>
+<td>75 Вт</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="arc-a580/">Arc A580</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>185 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="arc-a750/">Arc A750</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>8 ГБ GDDR6</td>
+<td>225 Вт</td>
+<td>20</td>
+</tr>
+<tr>
+<td><a href="arc-a770/">Arc A770 16 ГБ</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2022</td>
+<td>16 ГБ GDDR6</td>
+<td>225 Вт</td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="arc-b570/">Arc B570</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2025</td>
+<td>10 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="arc-b580/">Arc B580</a></td>
+<td>Intel</td>
+<td>Десктоп</td>
+<td>2024</td>
+<td>12 ГБ GDDR6</td>
+<td>190 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="gtx-1650-laptop/">GeForce GTX 1650 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2019</td>
+<td>4 ГБ GDDR6</td>
+<td>50 Вт</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="gtx-1660-ti-laptop/">GeForce GTX 1660 Ti Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2019</td>
+<td>6 ГБ GDDR6</td>
+<td>80 Вт</td>
+<td>17</td>
+</tr>
+<tr>
+<td><a href="rtx-2060-laptop/">GeForce RTX 2060 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2019</td>
+<td>6 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="rtx-2070-laptop/">GeForce RTX 2070 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2019</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="rtx-2070-super-laptop/">GeForce RTX 2070 Super Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2020</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rtx-3050-laptop/">GeForce RTX 3050 Laptop 4 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>4 ГБ GDDR6</td>
+<td>80 Вт</td>
+<td>13</td>
+</tr>
+<tr>
+<td><a href="rtx-3050-ti-laptop/">GeForce RTX 3050 Ti Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>4 ГБ GDDR6</td>
+<td>80 Вт</td>
+<td>14</td>
+</tr>
+<tr>
+<td><a href="rtx-3060-laptop/">GeForce RTX 3060 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>6 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>22</td>
+</tr>
+<tr>
+<td><a href="rtx-3070-laptop/">GeForce RTX 3070 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>8 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>27</td>
+</tr>
+<tr>
+<td><a href="rtx-3070-ti-laptop/">GeForce RTX 3070 Ti Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2022</td>
+<td>8 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="rtx-3080-laptop/">GeForce RTX 3080 Laptop 16 ГБ</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>16 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>27</td>
+</tr>
+<tr>
+<td><a href="rtx-3080-ti-laptop/">GeForce RTX 3080 Ti Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2022</td>
+<td>16 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>32</td>
+</tr>
+<tr>
+<td><a href="rtx-4050-laptop/">GeForce RTX 4050 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>6 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>24</td>
+</tr>
+<tr>
+<td><a href="rtx-4060-laptop/">GeForce RTX 4060 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="rtx-4070-laptop/">GeForce RTX 4070 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>32</td>
+</tr>
+<tr>
+<td><a href="rtx-4080-laptop/">GeForce RTX 4080 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>12 ГБ GDDR6X</td>
+<td>—</td>
+<td>40</td>
+</tr>
+<tr>
+<td><a href="rtx-4090-laptop/">GeForce RTX 4090 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>16 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>45</td>
+</tr>
+<tr>
+<td><a href="rtx-5050-laptop/">GeForce RTX 5050 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>8 ГБ GDDR6</td>
+<td>115 Вт</td>
+<td>25</td>
+</tr>
+<tr>
+<td><a href="rtx-5060-laptop/">GeForce RTX 5060 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>8 ГБ GDDR7</td>
+<td>115 Вт</td>
+<td>32</td>
+</tr>
+<tr>
+<td><a href="rtx-5070-laptop/">GeForce RTX 5070 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>8 ГБ GDDR7</td>
+<td>115 Вт</td>
+<td>35</td>
+</tr>
+<tr>
+<td><a href="rtx-5070-ti-laptop/">GeForce RTX 5070 Ti Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>12 ГБ GDDR7</td>
+<td>140 Вт</td>
+<td>41</td>
+</tr>
+<tr>
+<td><a href="rtx-5080-laptop/">GeForce RTX 5080 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>16 ГБ GDDR7</td>
+<td>150 Вт</td>
+<td>45</td>
+</tr>
+<tr>
+<td><a href="rtx-5090-laptop/">GeForce RTX 5090 Laptop</a></td>
+<td>NVIDIA</td>
+<td>Ноутбук</td>
+<td>2025</td>
+<td>24 ГБ GDDR7</td>
+<td>150 Вт</td>
+<td>49</td>
+</tr>
+<tr>
+<td><a href="rx-6600m/">Radeon RX 6600M</a></td>
+<td>AMD</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>8 ГБ GDDR6</td>
+<td>100 Вт</td>
+<td>25</td>
+</tr>
+<tr>
+<td><a href="rx-6700m/">Radeon RX 6700M</a></td>
+<td>AMD</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>10 ГБ GDDR6</td>
+<td>135 Вт</td>
+<td>25</td>
+</tr>
+<tr>
+<td><a href="rx-6800m/">Radeon RX 6800M</a></td>
+<td>AMD</td>
+<td>Ноутбук</td>
+<td>2021</td>
+<td>12 ГБ GDDR6</td>
+<td>145 Вт</td>
+<td>33</td>
+</tr>
+<tr>
+<td><a href="rx-7600m-xt/">Radeon RX 7600M XT</a></td>
+<td>AMD</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>8 ГБ GDDR6</td>
+<td>120 Вт</td>
+<td>30</td>
+</tr>
+<tr>
+<td><a href="rx-7900m/">Radeon RX 7900M</a></td>
+<td>AMD</td>
+<td>Ноутбук</td>
+<td>2023</td>
+<td>16 ГБ GDDR6</td>
+<td>180 Вт</td>
+<td>39</td>
+</tr>
+<tr>
+<td><a href="arc-a770m/">Arc A770M</a></td>
+<td>Intel</td>
+<td>Ноутбук</td>
+<td>2022</td>
+<td>16 ГБ GDDR6</td>
+<td>150 Вт</td>
+<td>27</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Готовые сравнения</h2>
+<ul class="pair-list">
+<li><a href="compare/rtx-4070-vs-rx-7800-xt/">GeForce RTX 4070 и Radeon RX 7800 XT</a></li>
+<li><a href="compare/rtx-5090-vs-rtx-4090/">GeForce RTX 5090 и GeForce RTX 4090</a></li>
+<li><a href="compare/rtx-4060-vs-rtx-3060/">GeForce RTX 4060 и GeForce RTX 3060</a></li>
+<li><a href="compare/rtx-4060-ti-vs-rx-7700-xt/">GeForce RTX 4060 Ti и Radeon RX 7700 XT</a></li>
+<li><a href="compare/rtx-4070-super-vs-rx-7800-xt/">GeForce RTX 4070 Super и Radeon RX 7800 XT</a></li>
+<li><a href="compare/rtx-4080-vs-rtx-4090/">GeForce RTX 4080 и GeForce RTX 4090</a></li>
+<li><a href="compare/rtx-5070-vs-rtx-4070/">GeForce RTX 5070 и GeForce RTX 4070</a></li>
+<li><a href="compare/rtx-5080-vs-rtx-4080-super/">GeForce RTX 5080 и GeForce RTX 4080 Super</a></li>
+<li><a href="compare/rx-9070-xt-vs-rtx-5070-ti/">Radeon RX 9070 XT и GeForce RTX 5070 Ti</a></li>
+<li><a href="compare/rx-6600-vs-rtx-3060/">Radeon RX 6600 и GeForce RTX 3060</a></li>
+<li><a href="compare/rtx-3060-ti-vs-rx-6700-xt/">GeForce RTX 3060 Ti и Radeon RX 6700 XT</a></li>
+<li><a href="compare/arc-b580-vs-rtx-4060/">Arc B580 и GeForce RTX 4060</a></li>
+<li><a href="compare/rtx-4060-laptop-vs-rtx-4050-laptop/">GeForce RTX 4060 Laptop и GeForce RTX 4050 Laptop</a></li>
+<li><a href="compare/gtx-1660-super-vs-rx-580/">GeForce GTX 1660 Super и Radeon RX 580</a></li>
+<li><a href="compare/rtx-4070-vs-rtx-4070-super/">GeForce RTX 4070 и GeForce RTX 4070 Super</a></li>
+<li><a href="compare/rx-7900-xtx-vs-rtx-4080/">Radeon RX 7900 XTX и GeForce RTX 4080</a></li>
+</ul>
+<!-- gpu-build:catalog:end -->
+        </section>
+
+        <section class="guide" id="faq">
+            <h2>Вопросы и ответы</h2>
+            <h3>Что такое индекс в таблице?</h3>
+            <p>Индекс — относительная скорость растеризации по сводке TechPowerUp, приведённая к 100. 100 получает самая быстрая карта в базе. Полоска в выбранном сравнении считается отдельно: это доля от самой быстрой карты именно в этой группе, а не от всей базы. Для карт уровня GeForce RTX 3080 и выше в исходной сводке больше вес у разрешения 4K.</p>
+            <h3>Учитываются ли трассировка, DLSS и FSR?</h3>
+            <p>Нет. Индекс описывает растеризацию. Трассировка лучей, DLSS, FSR и генерация кадров в него не входят. Числа RT-блоков и Tensor / AI у NVIDIA, AMD и Intel считаются по-разному, поэтому сравнивать эти строки между производителями напрямую не стоит.</p>
+            <h3>Откуда частоты, TDP и питание?</h3>
+            <p>У десктопных карт указаны референсные частоты, питание и TDP. У Radeon RX 5000 и новее нижняя частота — Game Clock. У ноутбучных карт в строке TDP стоит верхний TGP: в конкретном ноутбуке лимит часто ниже, и скорость тоже. Партнёрские десктопные карты могут отличаться от референса по частоте и разъёму питания.</p>
+            <h3>Как сравнить конкретные модели?</h3>
+            <p>Введите часть названия в поле поиска, например 4070, и добавьте до шести карт. Готовые пары перечислены под каталогом, у каждой есть отдельная страница. Ссылка на выбранный набор копируется внизу инструмента: в адресе это параметр cards.</p>
+        </section>
     </main>
     <script src="gpus.js?v=20261103"></script>
     <script src="app.js?v=20261103"></script>

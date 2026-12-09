@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /uploader/img/
+Disallow: /tools/
 
 Sitemap: https://alxgk.site/sitemap.xml

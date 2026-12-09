@@ -91,7 +91,7 @@
 | Путь | Что это |
 | --- | --- |
 | `index.html` | Главная: меню сервисов |
-| `gpu/` | Сравнение видеокарт (`index.html`, `app.js`, `gpus.js`) |
+| `gpu/` | Сравнение видеокарт (`index.html`, `app.js`, `gpus.js`). Страницы моделей и пар собирает `node tools/build-gpu.mjs` |
 | `json-parser/index.html` | JSON-парсер |
 | `html-minifier/index.html` | Минификатор HTML |
 | `user-agent/index.html` | Разбор User Agent |
@@ -101,16 +101,14 @@
 | `game-forest/index.html` | Black Forest, 3D-шутер на Three.js |
 | `assets/` | `retro.css`, спрайты, иконка, картинка превью |
 | `tools/` | Исходники спрайтов, иконки и картинки превью |
-| `robots.txt`, `sitemap.xml`, `.htaccess` | Индексация, редирект с www, кеширование |
+| `robots.txt`, `sitemap.xml`, `.htaccess`, `404.html`, `favicon.ico` | Индексация, редиректы, кеш, своя 404 |
 
 ## Новая страница
 
 1. Подключить шрифты и общий CSS:
    ```html
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="../assets/retro.css">
+   <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261209">
+   <link rel="stylesheet" href="../assets/retro.css?v=20261209">
    ```
 2. Добавить навигацию и обернуть контент в `<main class="page">` (для широкой страницы — `<body class="layout-wide">`):
    ```html
@@ -142,7 +140,9 @@
 
 ## Деплой
 
-Пуш в `main` — сервер сам забирает изменения в течение минуты. PNG, JPG и ICO кешируются у посетителей на год: новую версию картинки класть под новым именем. CSS, JS, HTML и SVG не кешируются.
+Пуш в `main` — сервер сам забирает изменения в течение минуты. Пока коммит не в `main`, прод не меняется. PNG, JPG и ICO кешируются год: новую картинку класть под новым именем. CSS, JS, SVG и шрифты тоже кешируются год как неизменяемые файлы. В ссылках стоит `?v=20261209`; если файл изменился, этот параметр нужно поднять везде, включая `url()` внутри CSS. HTML кешируется 5 минут. Ответы PHP (`cloud/`, `uploader/`) в этот кеш не входят.
+
+Каталог в `gpu/index.html`, страницы `gpu/<id>/`, сравнения `gpu/compare/` и `sitemap.xml` пересобирает `node tools/build-gpu.mjs` из `gpu/gpus.js`. После правки базы скрипт нужно запустить заново. Шрифты лежат в `assets/fonts/`, Three.js игры — в `assets/vendor/three/0.160.0/`.
 
 ## Важно
 

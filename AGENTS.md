@@ -118,7 +118,7 @@
    </nav>
    ```
 3. Один H1 с классом `page-title`.
-4. В `<head>`: уникальные `title` и `description`, `canonical`, теги `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`, иконка `../assets/favicon.png`.
+4. В `<head>`: уникальные `title` и `description`, `canonical`, теги `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `twitter:card`, иконка `../assets/favicon.png`, счётчик `../assets/metrika.js?v=20261209` и `<noscript>` с пикселем Метрики.
 5. Добавить пункт в меню на главной (спрайт, название, описание в одну-две фразы) и адрес в `sitemap.xml`.
 
 Страницы, которые не должны попадать в поиск (как `cloud/`), получают `<meta name="robots" content="noindex">` и в `sitemap.xml` не входят.

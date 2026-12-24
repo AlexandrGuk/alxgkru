@@ -64,7 +64,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_text') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="../assets/metrika.js" async></script>
+    <script src="../assets/metrika.js?v=20261209" async></script>
     <noscript><div><img src="https://mc.yandex.ru/watch/115515859" style="position:absolute; left:-9999px;" alt=""></div></noscript>
     <title>Общий текст — alxgk.site</title>
     <meta name="robots" content="noindex">

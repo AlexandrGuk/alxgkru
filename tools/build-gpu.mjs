@@ -169,6 +169,8 @@ function shell({ title, description, canonical, depth, crumbs, body, graph }) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="${up}assets/metrika.js?v=${ASSET}" async></script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/115515859" style="position:absolute; left:-9999px;" alt=""></div></noscript>
     <meta name="generator" content="tools/build-gpu.mjs">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
